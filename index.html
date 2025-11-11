@@ -1,0 +1,11 @@
+<!-- File: templates/index.html -->
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <div class="jumbotron">
+    <h1 class="display-4">Welcome to Pragati Hostel Booking System</h1>
+    <p class="lead">Browse and book rooms, manage your bookings, and more.</p>
+    <hr class="my-4">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('app_bp.rooms') }}">View Rooms</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,73 @@
+<!-- templates/admin_dashboard.html -->
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Total Rooms</h5>
+          <p class="card-text display-6">{{ total_rooms }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Total Students</h5>
+          <p class="card-text display-6">{{ total_students }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Total Bookings</h5>
+          <p class="card-text display-6">{{ total_bookings }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Occupied Today</h5>
+          <p class="card-text display-6">{{ occupied_rooms }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <a href="{{ url_for('admin_bp.admin_rooms') }}" class="btn btn-primary me-2">Manage Rooms</a>
+    <a href="{{ url_for('admin_bp.admin_students') }}" class="btn btn-secondary">Manage Students</a>
+  </div>
+
+  <!-- Optional: quick recent bookings table (if variable passed) -->
+  {% if recent_bookings %}
+  <h5 class="mt-4">Recent bookings</h5>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>ID</th><th>Room</th><th>Student</th><th>Check-in</th><th>Check-out</th></tr>
+    </thead>
+    <tbody>
+      {% for b in recent_bookings %}
+        <tr>
+          <td>{{ b.id }}</td>
+          <td>{{ b.room_name }}</td>
+          <td>{{ b.student_name }}</td>
+          <td>{{ b.check_in }}</td>
+          <td>{{ b.check_out }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<!-- File: templates/rooms.html -->
+{% extends 'base.html' %}
+{% block title %}Rooms{% endblock %}
+{% block content %}
+  <h2>Available Rooms</h2>
+  <div class="row">
+    {% for room in rooms %}
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <img src="{{ url_for('static', filename='images/room.jpg') }}" class="card-img-top" alt="{{ room.name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ room.name }}</h5>
+            <p class="card-text">{{ room.description }}</p>
+            <p class="card-text"><strong>Capacity:</strong> {{ room.capacity }} | <strong>Price:</strong> {{ room.price }}</p>
+            <a href="{{ url_for('app_bp.room_detail', room_id=room.id) }}" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    {% if not rooms %}
+      <p>No rooms found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

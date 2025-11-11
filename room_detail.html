@@ -1,0 +1,15 @@
+<!-- File: templates/room_detail.html -->
+{% extends 'base.html' %}
+{% block title %}Room Details{% endblock %}
+{% block content %}
+  <h2>{{ room.name }}</h2>
+  <p>{{ room.description }}</p>
+  <p><strong>Capacity:</strong> {{ room.capacity }}</p>
+  <p><strong>Price:</strong> {{ room.price }}</p>
+  {% if session.student_id %}
+    <a href="{{ url_for('app_bp.book', room_id=room.id) }}" class="btn btn-success">Book This Room</a>
+  {% else %}
+    <p>Please <a href="{{ url_for('app_bp.login') }}">login</a> to book.</p>
+  {% endif %}
+  <a href="{{ url_for('app_bp.rooms') }}" class="btn btn-secondary mt-2">Back to Rooms</a>
+{% endblock %}

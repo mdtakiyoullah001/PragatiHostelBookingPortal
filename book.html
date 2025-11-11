@@ -1,0 +1,18 @@
+<!-- File: templates/book.html -->
+{% extends 'base.html' %}
+{% block title %}Book Room{% endblock %}
+{% block content %}
+  <h2>Book {{ room.name }}</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="start_date" class="form-label">Check-in Date</label>
+      <input type="date" class="form-control" name="start_date" required>
+    </div>
+    <div class="mb-3">
+      <label for="end_date" class="form-label">Check-out Date</label>
+      <input type="date" class="form-control" name="end_date" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Book</button>
+    <a href="{{ url_for('app_bp.room_detail', room_id=room.id) }}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}

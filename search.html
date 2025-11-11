@@ -1,0 +1,39 @@
+<!-- File: templates/search.html -->
+{% extends 'base.html' %}
+{% block title %}Search Availability{% endblock %}
+{% block content %}
+  <h2>Search Room Availability</h2>
+  <form method="POST">
+    <div class="row mb-3">
+      <div class="col">
+        <label for="start_date" class="form-label">Check-in Date</label>
+        <input type="date" class="form-control" name="start_date" required>
+      </div>
+      <div class="col">
+        <label for="end_date" class="form-label">Check-out Date</label>
+        <input type="date" class="form-control" name="end_date" required>
+      </div>
+      <div class="col">
+        <label class="form-label">&nbsp;</label>
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+      </div>
+    </div>
+  </form>
+  {% if rooms %}
+    <h3 class="mt-4">Available Rooms</h3>
+    <div class="row">
+      {% for room in rooms %}
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <img src="{{ url_for('static', filename='images/room.jpg') }}" class="card-img-top" alt="{{ room.name }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ room.name }}</h5>
+              <p class="card-text">{{ room.description }}</p>
+              <a href="{{ url_for('app_bp.room_detail', room_id=room.id) }}" class="btn btn-primary">View</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

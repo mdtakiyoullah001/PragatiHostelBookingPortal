@@ -1,0 +1,27 @@
+<!-- File: templates/bookings.html -->
+{% extends 'base.html' %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+  <h2>My Bookings</h2>
+  {% if bookings %}
+    <table class="table">
+      <thead>
+        <tr><th>Room</th><th>Check-in</th><th>Check-out</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+          <tr>
+            <td>{{ b.room_name }}</td>
+            <td>{{ b.check_in }}</td>
+            <td>{{ b.check_out }}</td>
+            <td>
+              <a href="{{ url_for('app_bp.cancel', booking_id=b.id) }}" class="btn btn-danger btn-sm">Cancel</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>You have no bookings.</p>
+  {% endif %}
+{% endblock %}

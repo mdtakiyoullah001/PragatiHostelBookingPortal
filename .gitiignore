@@ -1,0 +1,31 @@
+
+---
+
+## 🪄 Step-by-step for `.gitignore`
+
+### 1️⃣ Open Notepad again
+
+### 2️⃣ Copy this content 👇
+```gitignore
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+
+# Databases
+*.db
+*.sqlite3
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# Environment files
+.env
+
+# System files
+.DS_Store
+Thumbs.db
